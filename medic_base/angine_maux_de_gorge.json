@@ -1,0 +1,42 @@
+{
+  "arbre_id": "MG_GORGE_01",
+  "motif_patient": "Mal de gorge",
+  "motif_medical": "Odynophagie / Pharyngite aiguë",
+  "symptomes": [
+    {
+      "id": "S_TRISMUS",
+      "drapeau_rouge": true,
+      "terme_medical": "Trismus / Dysphagie majeure avec hypersialorrhée",
+      "question_patient": "Avez-vous du mal à ouvrir la bouche ou n'arrivez-vous plus du tout à avaler votre salive ?",
+      "poids_hypotheses": { "Phlegmon péri-amygdalien": 0.95 }
+    },
+    {
+      "id": "S_DYSPNEE_LARYNGEE",
+      "drapeau_rouge": true,
+      "terme_medical": "Dyspnée inspiratoire / Voix étouffée",
+      "question_patient": "Avez-vous du mal à respirer ou votre voix est-elle devenue très étouffée ?",
+      "poids_hypotheses": { "Épiglottite / Urgence ORL": 0.95 }
+    },
+    {
+      "id": "S_FIEVRE_ELEVEE",
+      "drapeau_rouge": false,
+      "terme_medical": "Fièvre aiguë > 38,5°C d'apparition brutale",
+      "question_patient": "Avez-vous une fièvre supérieure à 38,5°C apparue brutalement ?",
+      "poids_hypotheses": { "Angine bactérienne (Streptocoque A)": 0.8, "Angine virale": 0.4 }
+    },
+    {
+      "id": "S_ABSENCE_TOUX",
+      "drapeau_rouge": false,
+      "terme_medical": "Absence de toux et de rhinorrhée",
+      "question_patient": "Est-ce que vous avez mal à la gorge SANS tousser ni avoir le nez qui coule ?",
+      "poids_hypotheses": { "Angine bactérienne (Streptocoque A)": 0.85, "Rhinopharyngite virale": 0.1 }
+    },
+    {
+      "id": "S_ADENOPATHIE",
+      "drapeau_rouge": false,
+      "terme_medical": "Adénopathies cervicales antérieures douloureuses",
+      "question_patient": "Sentez-vous des ganglions douloureux dans votre cou, sous la mâchoire ?",
+      "poids_hypotheses": { "Angine bactérienne (Streptocoque A)": 0.75, "Mononucléose infectieuse": 0.7 }
+    }
+  ]
+}

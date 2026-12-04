@@ -1,0 +1,42 @@
+{
+  "arbre_id": "MG_URINAIRE_01",
+  "motif_patient": "Brûlures en urinant",
+  "motif_medical": "Brûlures mictionnelles / Syndrome cystitique",
+  "symptomes": [
+    {
+      "id": "S_FIEVRE_FRISSONS",
+      "drapeau_rouge": true,
+      "terme_medical": "Fièvre > 38°C avec frissons",
+      "question_patient": "Avez-vous de la fièvre ou des frissons ?",
+      "poids_hypotheses": { "Pyélonéphrite aiguë": 0.9, "Prostatite aiguë": 0.9, "Cystite simple": 0.05 }
+    },
+    {
+      "id": "S_DOULEUR_LOMBAIRE",
+      "drapeau_rouge": true,
+      "terme_medical": "Douleur lombaire unilatérale (fosse lombaire)",
+      "question_patient": "Avez-vous une douleur dans le bas du dos, d'un seul côté ?",
+      "poids_hypotheses": { "Pyélonéphrite aiguë": 0.9, "Colique néphrétique": 0.85 }
+    },
+    {
+      "id": "S_POLLAKIURIE",
+      "drapeau_rouge": false,
+      "terme_medical": "Pollakiurie et urgenturie",
+      "question_patient": "Avez-vous envie d'uriner très souvent, de façon pressante, mais en toute petite quantité ?",
+      "poids_hypotheses": { "Cystite aiguë simple": 0.9, "Pyélonéphrite aiguë": 0.6 }
+    },
+    {
+      "id": "S_HEMATURIE",
+      "drapeau_rouge": false,
+      "terme_medical": "Hématurie macroscopique",
+      "question_patient": "Avez-vous remarqué du sang dans vos urines ?",
+      "poids_hypotheses": { "Cystite aiguë hémorragique": 0.8, "Colique néphrétique": 0.5 }
+    },
+    {
+      "id": "S_TERRAIN_GROSSESSE_HOMME",
+      "drapeau_rouge": true,
+      "terme_medical": "Terrain à risque de complication (homme ou grossesse)",
+      "question_patient": "Êtes-vous un homme, ou êtes-vous actuellement enceinte ?",
+      "poids_hypotheses": { "Infection urinaire masculine / à risque": 0.95 }
+    }
+  ]
+}

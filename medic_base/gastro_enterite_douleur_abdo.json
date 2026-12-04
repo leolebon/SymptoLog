@@ -1,0 +1,35 @@
+{
+  "arbre_id": "MG_DIGESTIF_01",
+  "motif_patient": "Mal au ventre et diarrhée",
+  "motif_medical": "Douleur abdominale aiguë / Diarrhée aiguë",
+  "symptomes": [
+    {
+      "id": "S_DEFENSE_ABDO",
+      "drapeau_rouge": true,
+      "terme_medical": "Douleur abdominale intense localisée en fosse iliaque droite / Défense",
+      "question_patient": "La douleur est-elle très forte et localisée précisément en bas à droite du ventre ?",
+      "poids_hypotheses": { "Appendicite aiguë": 0.9, "Gastro-entérite virale": 0.1 }
+    },
+    {
+      "id": "S_DESHYDRATATION_SANG",
+      "drapeau_rouge": true,
+      "terme_medical": "Rectorragies / Méléna ou intolérance alimentaire totale",
+      "question_patient": "Y a-t-il du sang dans vos selles, ou vomissez-vous absolument tout ce que vous buvez ?",
+      "poids_hypotheses": { "Colite infectieuse invasive / Urgence digestive": 0.9 }
+    },
+    {
+      "id": "S_DIARRHEE_VOMISSEMENTS",
+      "drapeau_rouge": false,
+      "terme_medical": "Diarrhée aqueuse aiguë associée à des nausées/vomissements",
+      "question_patient": "Avez-vous des selles liquides plusieurs fois par jour accompagnées de nausées ou de vomissements ?",
+      "poids_hypotheses": { "Gastro-entérite aiguë virale": 0.9, "Intoxication alimentaire": 0.7 }
+    },
+    {
+      "id": "S_CONTAGE_ENTOURAGE",
+      "drapeau_rouge": false,
+      "terme_medical": "Notion de contage épidémique ou repas suspect récent",
+      "question_patient": "D'autres personnes autour de vous ont-elles les mêmes symptômes, ou avez-vous mangé un aliment douteux récemment ?",
+      "poids_hypotheses": { "Gastro-entérite aiguë virale": 0.85, "Toxi-infection alimentaire collective (TIAC)": 0.85 }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "arbre_id": "MG_DOS_01",
+  "motif_patient": "Mal en bas du dos",
+  "motif_medical": "Lombalgie aiguë (< 6 semaines)",
+  "symptomes": [
+    {
+      "id": "S_QUEUE_DE_CHEVAL",
+      "drapeau_rouge": true,
+      "terme_medical": "Syndrome de la queue de cheval (anesthésie en selle, troubles sphinctériens)",
+      "question_patient": "Avez-vous une perte de sensibilité au niveau du périnée ou des difficultés inhabituelles pour retenir vos urines ou vos selles ?",
+      "poids_hypotheses": { "Compression médullaire / Queue de cheval (Urgence chirurgicale)": 1.0 }
+    },
+    {
+      "id": "S_DEFICIT_MOTEUR",
+      "drapeau_rouge": true,
+      "terme_medical": "Déficit moteur des membres inférieurs (sciatique paralysante)",
+      "question_patient": "Avez-vous une perte de force dans la jambe ou le pied (par exemple le pied qui accroche en marchant) ?",
+      "poids_hypotheses": { "Lombosciatique paralysante": 0.95 }
+    },
+    {
+      "id": "S_IRRADIATION_MEMBRE",
+      "drapeau_rouge": false,
+      "terme_medical": "Radiculalgie (trajet sciatique ou crural)",
+      "question_patient": "La douleur descend-elle dans la fesse, l'arrière de la cuisse ou jusqu'au pied ?",
+      "poids_hypotheses": { "Lombosciatique": 0.9, "Lombalgie commune (lumbago)": 0.1 }
+    },
+    {
+      "id": "S_HORAIRE_MECANIQUE",
+      "drapeau_rouge": false,
+      "terme_medical": "Horaire mécanique (calmée par le repos, déclenchée par l'effort)",
+      "question_patient": "La douleur est-elle apparue après un faux mouvement ou un effort, et se calme-t-elle quand vous êtes allongé ?",
+      "poids_hypotheses": { "Lombalgie commune (lumbago)": 0.85, "Spondyloarthrite inflammatoire": 0.1 }
+    },
+    {
+      "id": "S_REVEIL_NOCTURNE",
+      "drapeau_rouge": false,
+      "terme_medical": "Horaire inflammatoire (réveil nocturne et dérouillage matinal > 30 min)",
+      "question_patient": "La douleur vous réveille-t-elle en deuxième partie de nuit avec une raideur le matin qui dure plus de 30 minutes ?",
+      "poids_hypotheses": { "Lombalgie inflammatoire / Spondyloarthrite": 0.85, "Lombalgie commune (lumbago)": 0.15 }
+    }
+  ]
+}

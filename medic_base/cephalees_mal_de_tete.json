@@ -1,0 +1,42 @@
+{
+  "arbre_id": "MG_NEURO_01",
+  "motif_patient": "Mal de tête",
+  "motif_medical": "Céphalée aiguë",
+  "symptomes": [
+    {
+      "id": "S_COUP_DE_TONNERRE",
+      "drapeau_rouge": true,
+      "terme_medical": "Céphalée en coup de tonnerre (intensité maximale en < 1 minute)",
+      "question_patient": "La douleur à la tête est-elle apparue de façon explosive, atteignant son maximum en quelques secondes ?",
+      "poids_hypotheses": { "Hémorragie méningée (Urgence vitale)": 0.98 }
+    },
+    {
+      "id": "S_SYNDROME_MENINGE",
+      "drapeau_rouge": true,
+      "terme_medical": "Syndrome méningé (raideur de nuque, fièvre, photophobie intense)",
+      "question_patient": "Avez-vous de la fièvre avec une nuque raide (impossibilité de coller le menton sur la poitrine) ?",
+      "poids_hypotheses": { "Méningite aiguë (Urgence vitale)": 0.95 }
+    },
+    {
+      "id": "S_UNILATERALE_PULSATILE",
+      "drapeau_rouge": false,
+      "terme_medical": "Céphalée unilatérale, pulsatile, aggravée par l'effort",
+      "question_patient": "La douleur est-elle située d'un seul côté de la tête, avec l'impression que ça tape au rythme du cœur ?",
+      "poids_hypotheses": { "Crise de migraine": 0.9, "Céphalée de tension": 0.15 }
+    },
+    {
+      "id": "S_PHOTOPHONIE_NAUSEES",
+      "drapeau_rouge": false,
+      "terme_medical": "Photophobie, phonophobie et nausées associées",
+      "question_patient": "La lumière ou le bruit vous insupportent-ils pendant la crise, avec des nausées ?",
+      "poids_hypotheses": { "Crise de migraine": 0.85, "Céphalée de tension": 0.1 }
+    },
+    {
+      "id": "S_EN_CASQUE",
+      "drapeau_rouge": false,
+      "terme_medical": "Céphalée bilatérale en casque, constrictive, sans nausées",
+      "question_patient": "Ressentez-vous plutôt une pression diffuse des deux côtés de la tête, comme un bandeau ou un casque qui serre ?",
+      "poids_hypotheses": { "Céphalée de tension": 0.9, "Crise de migraine": 0.1 }
+    }
+  ]
+}
