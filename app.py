@@ -1,19 +1,19 @@
 import os
 import streamlit as st
-from langchain_core.tools import tool
 from langchain_ollama import ChatOllama
-from chatbot import *
+from chatbot.prompt import *
+from chatbot.functions import *
+from chatbot.repertoire import *
+
+# database et tools
+medic_base = "/medic_base"
+tools = [consulter_repetoire, ajout_mot_cle, ajout_maladie]
 
 # inits model
 model = ChatOllama(
     model="llama3.2:latest",
     temperature=0,
-)
-
-# database
-medic_base = "/medic_base"
-
-#
+).bind_tools(tools)
 
 st.header("SymptoLog")
 
@@ -24,12 +24,7 @@ messages = [
 
 reponse = model.invoke(messages)
 
-st.text(reponse)
+st.write(reponse.content)
 
-
-
-get_text()
-get_text()
-get_text()
 
 # def get_symptome()

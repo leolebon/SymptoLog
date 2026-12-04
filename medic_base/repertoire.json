@@ -1,0 +1,18 @@
+{
+    "maladie_01": {
+        "nom": "Grippe",
+        "mots_cles": [
+            "fievre",
+            "fatigue",
+            "toux",
+            "newmot"
+        ]
+    },
+    "maladie_02": {
+        "nom": "Gastro-entérite",
+        "mots_cles": [
+            "ventre",
+            "nausees"
+        ]
+    }
+}
