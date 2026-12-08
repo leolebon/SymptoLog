@@ -10,8 +10,7 @@ from chatbot.words import trouver_top_maladie
 
 st.header("SymptoLog")
 
-# database et tools
-medic_base = "/medic_base"
+# tools
 tools = [trouver_top_maladie]
 tools_map = {t.name: t for t in tools}
 
@@ -19,15 +18,19 @@ tools_map = {t.name: t for t in tools}
 # inits model
 llm_tools = ChatOllama(
     model="llama3.2:latest",
-    temperature=1,
+    temperature=0,
 ).bind_tools(tools)
 
 #chain = llm_tools
 
+# historique
+if "messages" not in st.session_state:
+    st.session_state.messages = [SystemMessage(content=prompt_chatbot())]
 
-
-
-
+# Affichage des messages de la conversation en cours
+for msg in st.session_state.messages:
+  if msg.type in ("human", "ai") and msg.content:
+    st.chat_message(msg.type).markdown(msg.content)
 
 # if user_input:
 #     tool_call_results = llm_tools.invoke(messages)
@@ -41,22 +44,20 @@ llm_tools = ChatOllama(
 #             resultat_execution = tools_map[tool_name].invoke(tool_args)
 #             st.success(f"Action effectuée : {resultat_execution}")
 
-user_input = get_text()
-
-if user_input:
+if user_input:= st.chat_input("Décrivez vos symptômes ou ajoutez une maladie..."):
     # --- L'utilisateur entre un message ---
-    messages = [
-        ("system", prompt_chatbot()),
-        ("human", user_input ),
-    ]   
-
-    # --- Premier appel au LLM ---
-    ai_msg = llm_tools.invoke(messages)
-    messages.append(ai_msg)  # historique de la demande d'outil
-    st.write("Appels d'outils détectés :", ai_msg.tool_calls)   #debog
+    st.session_state.messages.append(HumanMessage(content=user_input))
+    st.chat_message("human").markdown(user_input)
+    
+    with st.chat_message("assistant"):
+      with st.spinner("Analyse en cours..."):   # Animation de chargement
+          # --- Premier appel au LLM ---
+          ai_msg = llm_tools.invoke(st.session_state.messages)
+          st.session_state.messages.append(ai_msg)
     
     # --- Utilisation d'un ou plusieurs outils ---
     if ai_msg.tool_calls:
+        # Ajout et affichage du message utilisateur
         for call in ai_msg.tool_calls:
             tool_name = call["name"]
             tool_args = call["args"]
@@ -67,21 +68,26 @@ if user_input:
                 st.toast(f"Outil utilisé : {tool_name}")  # Notification discrète
 
                 # On renvoie le résultat au LLM en liant l'ID de l'appel
-                messages.append(
-                    ToolMessage(
-                        content=str(resultat_execution),
-                        tool_call_id=call["id"]
-                    )
+                st.session_state.messages.append(
+                    ToolMessage(content=str(resultat_execution), tool_call_id=call["id"])
                 )
 
-        # 4. Deuxième appel au LLM pour qu'il formule sa réponse finale avec les données de l'outil
-        reponse_finale = llm_tools.invoke(messages)
-        st.write(reponse_finale.content)
+        #  Deuxième appel au LLM pour qu'il formule sa réponse finale avec les données de l'outil
+        reponse_finale = llm_tools.invoke(st.session_state.messages)
+        st.session_state.messages.append(reponse_finale)
+        texte_reponse = reponse_finale.content
 
     # 5. Si le LLM répond directement sans outil
     else:
-        st.write(ai_msg.content)
-
+        texte_reponse = ai_msg.content
+    
+   # Affichage de la réponse finale de l'assistant
+    with st.chat_message("assistant"):
+        st.markdown(texte_reponse)
+    # afficher les messages
+    # for message in st.session_state.messages:
+    #     with st.chat_message(message["role"]):
+    #         st.markdown(message["content"])
 # reponse = model.invoke(messages)
 
 #    st.write(tool_call_results.tool_calls)
